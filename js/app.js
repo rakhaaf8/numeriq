@@ -20,10 +20,10 @@
   };
 
   NQ.ROLES = {
-    admin: { label: 'Admin Sekolah', icon: 'school', desc: 'Kepala sekolah / pengelola' },
-    teacher: { label: 'Guru / GPK', icon: 'cap', desc: 'Pengguna utama hasil asesmen' },
-    student: { label: 'Siswa', icon: 'smile', desc: 'Tampilan ramah anak' },
-    parent: { label: 'Orang Tua / Wali', icon: 'heart', desc: 'Pemantauan di rumah' }
+    admin: { label: 'Admin Sekolah', icon: 'school', art: 'persona-admin', desc: 'Kepala sekolah / pengelola' },
+    teacher: { label: 'Guru / GPK', icon: 'cap', art: 'persona-guru', desc: 'Pengguna utama hasil asesmen' },
+    student: { label: 'Siswa', icon: 'smile', art: 'persona-siswa', desc: 'Tampilan ramah anak' },
+    parent: { label: 'Orang Tua / Wali', icon: 'heart', art: 'persona-ortu', desc: 'Pemantauan di rumah' }
   };
   NQ.DEFAULT_PERSONA = { admin: 'admin', teacher: 't1', student: 's3', parent: 'p1' };
 
@@ -106,7 +106,7 @@
     const kid = role === 'student';
     const personaName = per.short || per.nick || per.name;
     return '<div class="shell' + (kid ? ' kid' : '') + '">' +
-      '<aside class="side' + (S.ui.navOpen ? ' open' : '') + '" aria-label="Navigasi utama"><div class="brand">' + NQ.logoMark(32) + '<span class="brand-w">NUMER<span>IQ</span></span></div>' +
+      '<aside class="side' + (S.ui.navOpen ? ' open' : '') + '" aria-label="Navigasi utama"><div class="brand">' + NQ.logo(38) + '</div>' +
       '<div class="org"><span class="org-ic">' + I('school', 18) + '</span><div><b>' + esc(NQ.SCHOOL.name) + '</b><small>' + esc(NQ.SCHOOL.note) + '</small></div></div>' +
       '<div class="nav-l">' + roleInfo.label + '</div><nav class="nav">' + nav + '</nav>' +
       '<div class="side-f"><div class="side-note">' + I('shield', 16) + '<span>Data fiktif · simulasi frontend. NUMERIQ bukan alat diagnosis diskalkulia.</span></div>' +
@@ -153,7 +153,7 @@
     const S = NQ.state.session;
     const card = (role, personas) => {
       const r = NQ.ROLES[role];
-      return '<div class="role-c' + (S.role === role ? ' on' : '') + '"><div class="role-h"><span class="ri">' + I(r.icon, 18) + '</span><div><b>' + r.label + '</b><small>' + r.desc + '</small></div></div><div class="stack s8" style="max-height:240px;overflow:auto">' +
+      return '<div class="role-c' + (S.role === role ? ' on' : '') + '"><div class="role-h"><span class="ri ri-img">' + NQ.img(r.art, '') + '</span><div><b>' + r.label + '</b><small>' + r.desc + '</small></div></div><div class="stack s8" style="max-height:240px;overflow:auto">' +
         personas.map((p) => '<button class="persona' + (S.role === role && S.id === p.id ? ' on' : '') + '" data-act="setPersona" data-role="' + role + '" data-id="' + p.id + '">' + NQ.avatar(p.name, p.av, 32) + '<span><b>' + esc(p.name) + '</b><small>' + p.sub + '</small></span></button>').join('') + '</div></div>';
     };
     const d = D();

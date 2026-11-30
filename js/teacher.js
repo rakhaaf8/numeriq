@@ -61,7 +61,7 @@
       return '<div class="mini-item">' + NQ.avatar(s.name, s.av, 30) + '<div class="mi-b"><b>' + esc(m.name) + '</b><small>' + esc(s.nick) + ' · tenggat ' + NQ.fmtDate(a.due) + '</small></div>' + NQ.badge('Belum dikerjakan', 'mut') + '</div>';
     }).join('') : NQ.empty('target', 'Tidak ada remediasi berjalan', 'Tugaskan modul dari halaman Kelompok Adaptif atau Pustaka Modul.');
 
-    return NQ.pageHead('Selamat datang, ' + esc(t.short), esc(t.role) + ' · ' + esc(NQ.SCHOOL.name) + '. Ringkasan di bawah hanya memuat siswa yang Anda dampingi.', NQ.btn('Buat asesmen', 'openCreateAsm', { cls: 'btn-s', icon: 'plus' }) + NQ.btn('Kelompok adaptif', 'nav', { cls: 'btn-p', icon: 'layers', data: { page: 'groups' } })) +
+    return NQ.welcome('Selamat datang, ' + esc(t.short), esc(t.role) + ' · ' + esc(NQ.SCHOOL.name) + '. Ringkasan di bawah hanya memuat siswa yang Anda dampingi.', NQ.btn('Buat asesmen', 'openCreateAsm', { cls: 'btn-s', icon: 'plus' }) + NQ.btn('Kelompok adaptif', 'nav', { cls: 'btn-p', icon: 'layers', data: { page: 'groups' } }), t.id === 't1' ? 'scene-guru-data' : 'scene-belajar-bersama', 'Ilustrasi guru dan siswa') +
       stats +
       '<div class="grid g-main"><div class="stack">' +
       '<div class="card"><div class="card-h"><div><h3>' + I('search', 18) + 'Bukti pola kesalahan perlu ditinjau</h3><p>Pola berulang (kode sama ≥ 2 kali pada KC yang sama) yang belum Anda konfirmasi.</p></div></div><div class="card-b" style="padding-top:8px">' + reviewList + '</div></div>' +

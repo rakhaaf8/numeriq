@@ -70,20 +70,15 @@
     size = size || 18;
     return '<svg class="ic ' + (cls || '') + '" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (NQ.ICONS[name] || '') + '</svg>';
   };
-  NQ.logoMark = function (size) {
-    size = size || 30;
-    // 3x3 dot pattern: a highlighted diagonal pattern = "understand the pattern"
-    const on = [0, 4, 8, 5];
-    let dots = '';
-    for (let i = 0; i < 9; i++) {
-      const x = 7 + (i % 3) * 9, y = 7 + Math.floor(i / 3) * 9;
-      dots += '<circle cx="' + x + '" cy="' + y + '" r="3.1" fill="' + (on.includes(i) ? '#FFFFFF' : 'rgba(255,255,255,.38)') + '"/>';
-    }
-    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#5F43B2"/>' + dots + '</svg>';
+  /* brand & illustration assets (assets/img) */
+  NQ.asset = (name) => 'assets/img/' + name + '.png';
+  NQ.logo = function (h) {
+    return '<img class="logo" src="' + NQ.asset('logo-numeriq') + '" alt="NUMERIQ" style="height:' + (h || 36) + 'px;width:auto">';
   };
-  NQ.mascot = function (size, mood) {
-    size = size || 72;
-    const mouth = mood === 'think' ? '<path d="M33 54h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/>' : '<path d="M31 52q9 8 18 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>';
-    return '<svg class="mascot" width="' + size + '" height="' + size + '" viewBox="0 0 80 80" aria-hidden="true"><path d="M40 16v-5" stroke="#5F43B2" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="9" r="5" fill="#F6C445"/><rect x="10" y="16" width="60" height="56" rx="24" fill="#5F43B2"/><rect x="18" y="24" width="44" height="40" rx="18" fill="#6E54C0"/><circle cx="30" cy="40" r="6.5" fill="#fff"/><circle cx="50" cy="40" r="6.5" fill="#fff"/><circle cx="31.5" cy="41" r="3.2" fill="#242136"/><circle cx="51.5" cy="41" r="3.2" fill="#242136"/><circle cx="21" cy="51" r="4" fill="#F28B74" opacity=".75"/><circle cx="59" cy="51" r="4" fill="#F28B74" opacity=".75"/>' + mouth + '</svg>';
+  NQ.logoMark = function (h) {
+    return '<img class="logo" src="' + NQ.asset('logo-mark') + '" alt="" style="height:' + (h || 32) + 'px;width:auto">';
+  };
+  NQ.img = function (name, alt, cls, style) {
+    return '<img class="ill ' + (cls || '') + '" src="' + NQ.asset(name) + '" alt="' + (alt || '').replace(/"/g, '&quot;') + '"' + (style ? ' style="' + style + '"' : '') + ' loading="lazy" decoding="async">';
   };
 })();

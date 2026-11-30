@@ -140,21 +140,21 @@
 
   function introView(p) {
     if (p.mode === 'assessment') {
-      return '<div class="pl-card intro">' + NQ.mascot(96) + '<h2>Halo! Ayo mulai asesmen.</h2><p>Ada <b>' + p.items.length + ' soal</b>. Satu soal di setiap layar. Tidak ada batas waktu, jadi kerjakan pelan-pelan saja.</p><ul class="pl-tips"><li>' + NQ.icon('volume', 18) + 'Tekan tombol <b>Dengarkan</b> untuk mendengar soal.</li><li>' + NQ.icon('smile', 18) + 'Tidak apa-apa kalau belum yakin. Pilih jawaban yang menurutmu paling tepat.</li></ul><button class="btn btn-p btn-xl" data-act="plBegin">Mulai' + NQ.icon('arrowR', 20) + '</button></div>';
+      return '<div class="pl-card intro">' + NQ.img('scene-kuis-tablet', 'Siswa mengerjakan soal di tablet', 'pl-ill') + '<h2>Halo! Ayo mulai asesmen.</h2><p>Ada <b>' + p.items.length + ' soal</b>. Satu soal di setiap layar. Tidak ada batas waktu, jadi kerjakan pelan-pelan saja.</p><ul class="pl-tips"><li>' + NQ.icon('volume', 18) + 'Tekan tombol <b>Dengarkan</b> untuk mendengar soal.</li><li>' + NQ.icon('smile', 18) + 'Tidak apa-apa kalau belum yakin. Pilih jawaban yang menurutmu paling tepat.</li></ul><button class="btn btn-p btn-xl" data-act="plBegin">Mulai' + NQ.icon('arrowR', 20) + '</button></div>';
     }
     const m = NQ.MOD[p.moduleId];
     const lv = NQ.LEVELS[p.level - 1];
-    return '<div class="pl-card intro">' + NQ.mascot(96) + '<h2>' + esc(m.name) + '</h2><p>' + esc(m.instr) + '</p><div class="pl-meta"><span>' + NQ.icon('clock', 16) + '± ' + m.dur + ' menit</span><span>' + NQ.icon('list', 16) + p.items.length + ' langkah</span>' + (p.mode !== 'practice' ? '<span>' + NQ.icon('bulb', 16) + esc(lv.name) + '</span>' : '') + '</div><button class="btn btn-p btn-xl" data-act="plBegin">Ayo mulai' + NQ.icon('arrowR', 20) + '</button></div>';
+    return '<div class="pl-card intro">' + NQ.img('scene-tenframe-blocks', 'Siswa belajar dengan ten frame dan balok', 'pl-ill') + '<h2>' + esc(m.name) + '</h2><p>' + esc(m.instr) + '</p><div class="pl-meta"><span>' + NQ.icon('clock', 16) + '± ' + m.dur + ' menit</span><span>' + NQ.icon('list', 16) + p.items.length + ' langkah</span>' + (p.mode !== 'practice' ? '<span>' + NQ.icon('bulb', 16) + esc(lv.name) + '</span>' : '') + '</div><button class="btn btn-p btn-xl" data-act="plBegin">Ayo mulai' + NQ.icon('arrowR', 20) + '</button></div>';
   }
 
   function finishView(p) {
     if (p.mode === 'assessment') {
-      return '<div class="pl-card intro">' + NQ.mascot(110) + '<h2>Hebat, kamu sudah menyelesaikan asesmen!</h2><p>Terima kasih sudah mencoba dengan sungguh-sungguh. Gurumu akan melihat jawabanmu untuk memilih aktivitas yang paling pas untukmu.</p><button class="btn btn-p btn-xl" data-act="plDone">Kembali ke beranda</button></div>';
+      return '<div class="pl-card intro">' + NQ.img('scene-belajar-bersama', 'Siswa senang belajar bersama', 'pl-ill') + '<h2>Hebat, kamu sudah menyelesaikan asesmen!</h2><p>Terima kasih sudah mencoba dengan sungguh-sungguh. Gurumu akan melihat jawabanmu untuk memilih aktivitas yang paling pas untukmu.</p><button class="btn btn-p btn-xl" data-act="plDone">Kembali ke beranda</button></div>';
     }
     let stars = '';
     for (let i = 0; i < p.items.length; i++) stars += '<span class="star-pop" style="animation-delay:' + i * 0.08 + 's">' + NQ.icon('star', 30) + '</span>';
     const note = p.mode === 'preview' ? '<p class="muted">Mode pratinjau: hasil tidak direkam ke profil siswa.</p>' : p.mode === 'practice' ? '<p class="muted">Latihan bebas tercatat di riwayatmu.</p>' : '<p class="muted">Hasilmu sudah dikirim ke gurumu.</p>';
-    return '<div class="pl-card intro">' + NQ.mascot(110) + '<h2>Hebat, kamu sudah berlatih!</h2><p>Kamu menyelesaikan ' + p.items.length + ' langkah. Kamu semakin memahami konsep ini.</p><div class="stars">' + stars + '</div>' + note + '<button class="btn btn-p btn-xl" data-act="plDone">Selesai</button></div>';
+    return '<div class="pl-card intro">' + NQ.img(p.sid ? NQ.kidArt(p.sid) : 'persona-siswa-sd', 'Siswa bersemangat', 'pl-ill') + '<h2>Hebat, kamu sudah berlatih!</h2><p>Kamu menyelesaikan ' + p.items.length + ' langkah. Kamu semakin memahami konsep ini.</p><div class="stars">' + stars + '</div>' + note + '<button class="btn btn-p btn-xl" data-act="plDone">Selesai</button></div>';
   }
 
   function promptBar(text, extra) {

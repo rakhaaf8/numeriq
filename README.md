@@ -44,6 +44,8 @@ Pasangan untuk demo pengelompokan: **Raka + Salsabila** (Place Value, Fase B) da
 index.html          halaman utama (buka ini)
 numeriq.html        versi untuk dipublikasikan sebagai Claude Artifact
 css/numeriq.css     seluruh gaya
+assets/img/         logo NUMERIQ (logo-numeriq, logo-mark) dan ilustrasi persona-* & scene-*
+                    (ganti file dengan nama yang sama untuk memperbarui gambar)
 js/data.js          katalog fase/domain/KC, kode pola kesalahan, bank soal, modul, data fiktif
 js/engine.js        BKT, analisis pola kesalahan, adaptive grouping, mutasi data
 js/activities.js    Ten Frame, Number Line, Base-Ten Blocks, Response Choice, Visual Story Problem

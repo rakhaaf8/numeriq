@@ -31,7 +31,7 @@
         '<label class="check"><input type="checkbox" name="notif"><span class="ck-b">Kirimi saya ringkasan perkembangan bulanan (opsional).<small>Pada demo, notifikasi tidak dikirim.</small></span></label>' +
         '<div class="row">' + NQ.btn('Kembali', 'connectBack', { cls: 'btn-s' }) + NQ.btn('Berikan persetujuan & hubungkan', null, { cls: 'btn-p', type: 'submit', icon: 'link' }) + '</div></form>';
     }
-    return NQ.pageHead('Hubungkan akun anak', 'Langkah ini diperlukan sebelum Anda dapat melihat perkembangan belajar anak.') +
+    return NQ.welcome('Hubungkan akun anak', 'Langkah ini diperlukan sebelum Anda dapat melihat perkembangan belajar anak.', null, 'persona-ortu', 'Ilustrasi orang tua dan anak') +
       '<div class="card" style="max-width:760px"><div class="card-b stack">' + stepper + body + '</div></div>' +
       NQ.notice('Anda bisa menarik persetujuan kapan saja melalui sekolah. Data anak tidak dapat dilihat oleh orang tua lain.', 'p', 'lock');
   }
@@ -65,7 +65,7 @@
     const needDomains = NQ.DOMAIN_ORDER.filter((d) => p.byDomain[d].counts.needs);
     const acts = NQ.HOME_ACTIVITIES.filter((h) => h.phase === s.phase).sort((a, b) => (needDomains.indexOf(b.domain) >= 0) - (needDomains.indexOf(a.domain) >= 0)).slice(0, 2);
     const t = E.teacher(s.teacherId);
-    return NQ.pageHead('Halo, ' + esc(me().short), 'Ringkasan perkembangan belajar ' + esc(s.nick) + ' dalam bahasa sederhana.') +
+    return NQ.welcome('Halo, ' + esc(me().short), 'Ringkasan perkembangan belajar ' + esc(s.nick) + ' dalam bahasa sederhana.', null, me().id === 'p2' ? 'persona-ortu-a' : 'scene-siswa-paham', 'Ilustrasi orang tua dan anak') +
       '<div class="card"><div class="profile-h">' + NQ.avatar(s.name, s.av, 60) + '<div style="min-width:0"><div class="row"><h1>' + esc(s.name) + '</h1>' + NQ.phaseBadge(s.phase) + '</div><div class="profile-meta"><span>' + I('school', 15) + 'Kelas ' + s.cls + ' · ' + esc(NQ.SCHOOL.name) + '</span><span>' + I('cap', 15) + 'Guru pendamping: ' + esc(t.short) + '</span><span>' + I('shield', 15) + 'Persetujuan wali ' + NQ.fmtDate(me().consentAt) + '</span></div></div></div></div>' +
       (p.assessed ? '<div class="card card-b"><p style="font-size:16px;line-height:1.7">' + summarySentence(s, p) + '</p></div><div class="grid g4">' + NQ.DOMAIN_ORDER.map((d) => domainCard(d, p.byDomain[d], s)).join('') + '</div>' : NQ.notice(esc(s.nick) + ' belum mengerjakan asesmen. Ringkasan akan muncul setelah asesmen pertama.', 'info', 'clock')) +
       '<div class="grid g2"><div class="card"><div class="card-h"><h3>' + I('puzzle', 18) + 'Aktivitas yang sedang berjalan</h3></div><div class="card-b" style="padding-top:8px">' +
@@ -147,7 +147,7 @@
     const needDomains = [...new Set(needs.map((k) => k.kc.domain))];
     const acts = NQ.HOME_ACTIVITIES.filter((h) => h.phase === s.phase && needDomains.indexOf(h.domain) >= 0).slice(0, 2);
     return '<button class="back" data-act="nav" data-page="reports">' + I('arrowL', 16) + 'Semua laporan</button>' +
-      '<div class="card report"><div class="card-b"><div class="row between"><div><span class="eyebrow">Laporan perkembangan numerasi</span><h2 style="margin-top:6px">' + monthLabel(ym) + '</h2></div>' + NQ.logoMark(40) + '</div>' +
+      '<div class="card report"><div class="card-b"><div class="row between"><div><span class="eyebrow">Laporan perkembangan numerasi</span><h2 style="margin-top:6px">' + monthLabel(ym) + '</h2></div>' + NQ.logo(34) + '</div>' +
       '<p class="muted" style="margin-top:10px">' + esc(s.name) + ' · Kelas ' + s.cls + ' · ' + esc(NQ.SCHOOL.name) + ' · Guru pendamping: ' + esc(E.teacher(s.teacherId).name) + '</p>' +
       '<div class="report-sec"><h3>Ringkasan</h3><p>' + summarySentence(s, p) + ' Bulan ini ' + esc(s.nick) + ' mengerjakan <b>' + monthEvs.length + ' soal dan langkah latihan</b>' + (asg.length ? ' serta menyelesaikan ' + asg.length + ' modul latihan' : '') + '.</p></div>' +
       '<div class="report-sec"><h3>Yang sudah baik</h3><p>' + (good.length ? esc(s.nick) + ' sudah menguasai: ' + good.slice(0, 6).map((k) => esc(k.kc.idn.toLowerCase())).join(', ') + (good.length > 6 ? ', dan ' + (good.length - 6) + ' kemampuan lainnya' : '') + '.' : 'Kemampuan sedang dibangun bertahap.') + (improved.length ? ' <b>Kemajuan bulan ini:</b> ' + improved.map((k) => esc(k.kc.idn.toLowerCase())).join(', ') + ' kini sudah dikuasai.' : '') + '</p></div>' +

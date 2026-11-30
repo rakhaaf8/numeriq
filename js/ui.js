@@ -66,6 +66,12 @@
   NQ.pageHead = (title, sub, actions) =>
     '<div class="phead"><div class="phead-t"><h1>' + title + '</h1>' + (sub ? '<p>' + sub + '</p>' : '') + '</div>' + (actions ? '<div class="phead-a">' + actions + '</div>' : '') + '</div>';
 
+  /* welcome banner with an illustration from assets/img */
+  NQ.welcome = (title, sub, actions, art, alt) =>
+    '<div class="welcome"><div class="wl-t"><h1>' + title + '</h1>' + (sub ? '<p>' + sub + '</p>' : '') + (actions ? '<div class="phead-a">' + actions + '</div>' : '') + '</div><div class="wl-art">' + NQ.img(art, alt || '') + '</div></div>';
+  /* illustration choice per demo student (art only) */
+  NQ.kidArt = (sid) => (['s1', 's4', 's6', 's8', 's10'].indexOf(sid) >= 0 ? 'persona-siswa' : 'persona-siswa-sd');
+
   NQ.empty = (icon, title, text, action) =>
     '<div class="empty">' + NQ.icon(icon, 28) + '<h4>' + NQ.esc(title) + '</h4><p>' + text + '</p>' + (action || '') + '</div>';
 
